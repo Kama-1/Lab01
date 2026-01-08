@@ -1,5 +1,9 @@
 import hypotenuse
 
+QUIT = 6
+MAX = 6
+MIN = 1
+
 def my_sum(a, b):
     return a + b
 
@@ -9,6 +13,7 @@ def my_multiply(a, b):
 def my_divide(a, b):
     if (b != 0):
         return a / b
+    print("Denominator can not be 0")
     return 0
 
 def my_subtract(a, b):
@@ -16,11 +21,29 @@ def my_subtract(a, b):
 
 # Main function
 while(True):
-    uInput = int(input("CALCULATOR select an option:\n1) Add\n2) Subtract\n3) Multiply\n4) Divide\n5) Hypotenuse\n6) Quit\n"))
+    # Take and validate input
+    try:
+        uInput = int(input("CALCULATOR select an option:\n1) Add\n2) Subtract\n3) Multiply\n4) Divide\n5) Hypotenuse\n6) Quit\n"))
+    except:
+        print("Invalid input")
+        uInput = MIN # So the match statement has a value to work with
+    else:
+        if (uInput > MAX or uInput < MIN):
+            print("Option out of bounds")
+        elif (uInput != QUIT):
+            try:
+                num1 = float(input("Please enter the first number: "))
+            except:
+                print("Invalid input")
+                num1 = 0
+            
+            try:
+                num2 = float(input("Please enter the second number: "))
+            except:
+                print("Invalid input")
+                num2 = 0
 
-    num1 = int(input("Please enter the first number: "))
-    num2 = int(input("Please enter the second number: "))
-
+    # Calculate result
     match uInput:
         case 1:
             result = my_sum(num1, num2)
@@ -34,9 +57,9 @@ while(True):
             result = hypotenuse.calculate_hypotenuse(num1, num2)
         case 6:
             break
-        case 7:
+        case _:
             result = "UNKNOWN INPUT"
 
-    print(f"Result is {result:.2f}\n")    
-    
+    print(f"\nResult is {result}\n")    
 
+print("Thank you for using calculator")
